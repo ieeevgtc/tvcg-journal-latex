@@ -497,6 +497,12 @@
     #1
   }
 }
+\newcommand{\authorcontrib}[1]{%
+  \iftoggle{vgtc@review}{}{%
+    \section*{Author Contribution Statement}
+    #1
+  }
+}
 
 \iftoggle{vgtc@journal}{%
   \setlength{\textheight}{9.625in}
