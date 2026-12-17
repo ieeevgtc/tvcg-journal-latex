@@ -142,6 +142,13 @@ For example, if authors A, B, C, and D are from institutions 1, 2, 1, and 2, res
   \item B and D are with Institution 2. E-mail: \{b\,$|$\,d\}@i2.org\,.
 \end{itemize}
 
+\subsection{Author Contribution Statements}
+\label{sec:author_contribution_inst}
+
+Published IEEE VIS papers (starting in 2027) may now optionally include an \hyperref[sec:author_contribution]{Author Contribution Statement} that specifies the major logistical and scientific contributions made by each individual human author listed in the paper.  These are specified with the \verb|\authorcontrib{}| command, which will by hide when the paper is in review mode and be visible in the final submission.
+
+Aside from ensuring each contributing author is included, there are no strict rules on how the author contribution statement must be written. The statement's level of detail can vary across papers to match the nature of the contributions made as well as the authors' preferred level of detail. Note: This section should not be used to disclose AI use, which we consider a separate matter to disclose in both the supplemental materials, and, in line with IEEE policy, in the acknowledgements section.
+
 
 \section{Hyperlinks and Cross References}
 
@@ -316,8 +323,8 @@ Tables, such as \cref{tab:vis_papers} can also be included.
 \label{sec:supplement_inst}
 
 In support of transparent research practices and long-term open science goals, you are encouraged to make your supplemental materials available on a publicly-accessible repository.
-Please describe the available supplemental materials in the \hyperref[sec:supplemental_materials]{Supplemental Materials} section.
-These details could include (1) what materials are available, (2) where they are hosted, and (3) any necessary omissions.
+Please describe the available supplemental materials in the \hyperref[sec:supplemental_materials]{Supplemental Materials Index} section.
+These details could include (1) what materials are available, (2) where they are hosted, and (3) any necessary omissions.  This section should only have links or explanations, not the supplemental materials themselves.
 
 \section{Reporting of User Studies}
 
@@ -334,6 +341,7 @@ An example of the reference formatting is provided in the \textbf{References} se
 \label{sec:references_inst:doi}
 
 All references which have a DOI (which are virtually all entries of a list of references today), by default, should have it included in the bib\TeX\ file such that they are displayed in the list of references (as a courtesy for your reviewers and your readers).
+Note that some conferences, such as IEEE VIS, \emph{now require} DOIs for all bibliographic entries that have them. 
 The DOI can be entered with or without the \url{https://doi.org/} prefix. Note that you can also use short DOIs; for these use the interface from \href{https://shortdoi.org/}{\texttt{shortdoi\discretionary{}{.}{.}org}} to obtain a short version of any valid DOI, as showcased in the example \textbf{References} section at the end of the template.
 
 \subsection{Narrow DOI option}
@@ -403,7 +411,7 @@ For example, our Troubleshooting instructions in
   {the appendix of the full paper at \url{https://osf.io/nrmyc}}.
 
 Note that the paper submission has to end after the \textbf{References} section and within the page limit of the conference you are submitting to.
-Any version of Appendices or the paper with Appendices included has to be submitted separately as supplementary material (not that, for IEEE VIS starting in 2026, you can optionally also submit an additional full version including the appendices).
+Any version of Appendices or the paper with Appendices included has to be submitted separately as supplementary material (note that, for IEEE VIS starting in 2026, you can optionally also submit an additional full version including the appendices in the same file).
 You can use the \verb|hideappendix| class option to remove everything after \verb|\appendix|.
 We encourage you to submit a full version of your paper to a preprint server with any appendices included.
 
@@ -425,7 +433,7 @@ In order to cross-reference to the appendix with \verb|\cref| if it exists, but 
 \lipsum[1-2]% Just add some more arbitrary text so we see a fuller paper example
 
 
-\section*{Supplemental Materials}
+\section*{Supplemental Materials Index}
 \label{sec:supplemental_materials}
 
 Refer to the instructions for this section (\cref{sec:supplement_inst}).
@@ -445,11 +453,22 @@ Here are the actual figure credits for this template:
 \Cref{fig:teaser} image credit: Dominik Moritz, licensed under \href{https://creativecommons.org/public-domain/cc0/}{CC0}.
 \Cref{fig:vis_papers} is a partial recreation of Fig.\ 1 from \cite{Isenberg2017Vispubdata.orgMetadataCollection}. The new image is from \href{https://github.com/pisenberg/vispubdata/}{\texttt{github\discretionary{}{.}{.}com\discretionary{/}{}{/}pisenberg\discretionary{/}{}{/}vispubdata}} and we use it under a \href{https://creativecommons.org/licenses/by/4.0/}{\ccby{} CC BY 4.0 license}. All other figures (in particular, \cref{fig:ex_subfigs}) remain under the authors' own copyright, with the permission to be used here. We also share them under a \href{https://creativecommons.org/licenses/by/4.0/}{\ccby{} CC BY 4.0 license} at \href{https://doi.org/10.17605/OSF.IO/2NBSG}{\texttt{osf\discretionary{}{.}{.}io\discretionary{/}{}{/}2nbsg}}.
 
+%% if specified like this the section will be omitted in review mode
+\authorcontrib{%
+\label{sec:author_contribution}
+  Refer to the instructions for this section (\cref{sec:author_contribution_inst}).
+  Here is an example author contribution statement (using the three imaginary authors):
+
+  J.S.C. designed and conducted the survey and interview study, analyzed the survey and study data, and developed the concept inventory. E.G. provided feedback on the survey and interview study and helped analyze the survey data. E.G. and M.S. oversaw the project and provided feedback on the survey, concept inventory, interview study, and data analyses. All authors helped write and revise the paper.%
+}
+
 
 %% if specified like this the section will be omitted in review mode
 \acknowledgments{%
-	The authors wish to thank A, B, and C.
+  The authors wish to thank A, B, and C.
   This work was supported in part by a grant from XYZ (\# 12345-67890).%
+
+  (per IEEE policy\footnote{\tiny\url{https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/\#ai-generated-content}})  AI use in the final paper must be disclosed in acknowledgements.  If including the complete details in the supplemental material, stating ``AI was used in the creation of this paper, see the Supplemental materials for more information.'' is sufficient.%
 }
 
 
